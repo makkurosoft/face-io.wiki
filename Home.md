@@ -1,1 +1,2 @@
-Welcome to the face-io wiki!
+こんにちは！  
+顔認識で出席管理をするシステムなんだよ～！  
