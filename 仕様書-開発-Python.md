@@ -92,7 +92,7 @@ python create_model.py -n 4 -e 30 './train_images/' './test_images/' './models/m
 ---
 
 ### 学習用データの追加 (WIP)
-**`train_face.py <label> <img-dir>`**  
+**`train_face.py <label> <image-dir>`**  
 
 ##### <u>概要</u>
 指定されたディレクトリの画像データを使用し、指定ラベルで学習を行う。
@@ -101,7 +101,7 @@ python create_model.py -n 4 -e 30 './train_images/' './test_images/' './models/m
 |引数|説明|型|
 |---|---|:-:|
 |`label`|学習ラベル|str|
-|`img-dir`|画像データのディレクトリ|str|
+|`image-dir`|画像データのディレクトリ|str|
 
 ##### <u>使用例</u>
 ```bash
