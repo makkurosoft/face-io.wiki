@@ -31,7 +31,7 @@
 
 ##### <u>使用例</u>
 ```bash
-python split_images.py -r 0.25 './face_images/' './temp_images/' './test_images/'
+python split_images.py -r 0.25 './face_images' './temp_images' './test_images'
 ```
 
 ##### <u>注意点</u>
@@ -53,7 +53,7 @@ python split_images.py -r 0.25 './face_images/' './temp_images/' './test_images/
 
 ##### <u>使用例</u>
 ```bash
-python generate_scratch_images.py './temp_images/' './train_images/'
+python generate_scratch_images.py './temp_images' './train_images'
 ```
 
 ##### <u>注意点</u>
@@ -83,7 +83,7 @@ python generate_scratch_images.py './temp_images/' './train_images/'
 
 ##### <u>使用例</u>
 ```bash
-python create_model.py -n 4 -e 30 './train_images/' './test_images/' './models/model.h5'
+python create_model.py -n 4 -e 30 './train_images' './test_images' './models/model.h5'
 ```
 
 ##### <u>注意点</u>
@@ -105,7 +105,7 @@ python create_model.py -n 4 -e 30 './train_images/' './test_images/' './models/m
 
 ##### <u>使用例</u>
 ```bash
-python train_face.py 12 './faces_012/'
+python train_face.py 12 './faces_012'
 ```
 
 ##### <u>注意点</u>
