@@ -1,7 +1,11 @@
 - [画像形式](#画像形式)
 - [スクリプト仕様](#スクリプト仕様)
-  - [`train_face.py`](#学習用データの追加)
-  - [`predict_face.py`](#顔画像の推測)
+  - [`顔画像の取得 - record_faces.py`](#顔画像の取得)
+  - [`画像データの分離 - split_images.py`](#画像データの分離)
+  - [`画像データの水増し - generate_scratch_images.py`](#画像データの水増し)
+  - [`学習モデルの作成 - create_model.py`](#学習モデルの作成)
+  - [`学習用データの追加 - train_face.py`](#学習用データの追加)
+  - [`顔画像の推測 - predict_face.py`](#顔画像の推測)
 
 ---
 
@@ -11,6 +15,29 @@
   - 形式: jpeg (.jpg)
 
 ## スクリプト仕様
+### 顔画像の取得
+**`record_faces.py <output-dir>`**
+
+##### <u>概要</u>
+カメラを使用して、学習に用いる顔の画像を複数枚取得する。
+
+##### <u>引数リスト</u>
+|引数|説明|型|
+|---|---|:-:|
+|`output-dir`|出力先ディレクトリ|str|
+
+##### <u>オプション引数</u>
+|引数|説明|型|デフォルト|必須|
+|---|---|:-:|:-:|:-:|
+|`-n`, `--num-faces`|取得する顔画像データの数|int|50||
+
+##### <u>使用例</u>
+```bash
+python record_faces.py -n 100 './faces_001'
+```
+
+---
+
 ### 画像データの分離
 **`split_images.py <input-dir> <output-train-dir> <output-test-dir>`**
 
@@ -91,7 +118,7 @@ python create_model.py -n 4 -e 30 './train_images' './test_images' './models/mod
 
 ---
 
-### 学習用データの追加 (WIP)
+### 学習用データの追加
 **`train_face.py <label> <image-dir>`**  
 
 ##### <u>概要</u>
