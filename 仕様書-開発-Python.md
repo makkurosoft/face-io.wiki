@@ -37,7 +37,7 @@ python split_images.py -r 0.25 './face_images/' './temp_images/' './test_images/
 **`generate_scratch_images.py <input-dir> <output-dir>`**
 
 ##### 概要
-入力元ディレクトリ内の画像データを使用し、出力先ディレクトリに学習用の水増し画像データを生成する。
+入力元ディレクトリ内の画像データを元に、学習用の水増し画像データを出力先ディレクトリへ生成する。
 
 ##### 引数リスト
 input-dir: 入力元ディレクトリ  
