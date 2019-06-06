@@ -63,7 +63,7 @@ img-dir: 画像データのディレクトリ
 
 ##### 使用例
 ```bash
-python train_face.py 12 './honda/'
+python train_face.py 12 './faces_012/'
 ```
 
 ##### 注意点
