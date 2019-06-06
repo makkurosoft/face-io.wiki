@@ -114,9 +114,6 @@ python generate_scratch_images.py './temp_images' './train_images'
 python create_model.py -n 4 -e 30 './train_images' './test_images' './models/model.h5'
 ```
 
-##### <u>注意点</u>
-
-
 ---
 
 ### 学習用データの追加
