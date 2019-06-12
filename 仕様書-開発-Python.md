@@ -17,20 +17,20 @@
 
 ## スクリプト仕様
 ### 顔画像の取得
-**`record_faces.py <output-dir>`**
+**`record_faces.py [options...] <output-dir>`**
 
 ##### <u>概要</u>
 カメラを使用して、学習に用いる顔の画像を複数枚取得する。
 
-##### <u>引数リスト</u>
+##### <u>引数リスト（必須）</u>
 |引数|説明|型|
 |---|---|:-:|
 |`output-dir`|出力先ディレクトリ|str|
 
 ##### <u>オプション引数</u>
-|引数|説明|型|デフォルト|必須|
-|---|---|:-:|:-:|:-:|
-|`-n`, `--num-faces`|取得する顔画像データの数|int|50||
+|引数|説明|型|デフォルト|
+|---|---|:-:|:-:|
+|`-n`, `--num-faces`|取得する顔画像データの数|int|50|
 
 ##### <u>使用例</u>
 ```bash
@@ -40,26 +40,26 @@ python record_faces.py -n 100 './faces_001'
 ---
 
 ### 画像データの分離
-**`split_images.py <input-dir> <output-train-dir> <output-test-dir>`**
+**`split_images.py [-i <input-dir>] [-or <output-train-dir>] [-ot <output-test-dir>] [options...]`**
 
 ##### <u>概要</u>
 指定されたディレクトリ内の画像データを、学習用ディレクトリとテスト用ディレクトリに分離する。
 
-##### <u>引数リスト</u>
+##### <u>引数リスト（必須）</u>
 |引数|説明|型|
 |---|---|:---:|
-|`input-dir`|入力ディレクトリ|str|
-|`output-train-dir`|学習用ディレクトリ|str|
-|`output-test-dir`|テスト用ディレクトリ|str|
+|`-i`, `--input-dir`|入力ディレクトリ|str|
+|`-or`, `--output-train-dir`|学習用ディレクトリ|str|
+|`-ot`, `--output-test-dir`|テスト用ディレクトリ|str|
 
 ##### <u>オプション引数</u>
-|引数|説明|型|デフォルト|必須|
-|---|---|:-:|:-:|:-:|
-|`-r`, `--test-rate`|テスト用に分離するデータの割合|float|0.2||
+|引数|説明|型|デフォルト|
+|---|---|:-:|:-:|
+|`-r`, `--test-rate`|テスト用に分離するデータの割合|float|0.2|
 
 ##### <u>使用例</u>
 ```bash
-python split_images.py -r 0.25 './face_images' './temp_images' './test_images'
+python split_images.py -i './face_images' -or './temp_images' -ot './test_images' -r 0.25
 ```
 
 ##### <u>注意点</u>
@@ -68,20 +68,20 @@ python split_images.py -r 0.25 './face_images' './temp_images' './test_images'
 ---
 
 ### 画像データの水増し
-**`generate_scratch_images.py <input-dir> <output-dir>`**
+**`generate_scratch_images.py [-i <input-dir>] [options...] <output-dir>`**
 
 ##### <u>概要</u>
 入力ディレクトリ内の画像データを基に、学習用の水増し画像データを出力先ディレクトリへ生成する。
 
-##### <u>引数リスト</u>
+##### <u>引数リスト（必須）</u>
 |引数|説明|型|
 |---|---|:-:|
-|`input-dir`|入力ディレクトリ|str|
+|`-i`, `--input-dir`|入力ディレクトリ|str|
 |`output-dir`|出力先ディレクトリ|str|
 
 ##### <u>使用例</u>
 ```bash
-python generate_scratch_images.py './temp_images' './train_images'
+python generate_scratch_images.py -i './temp_images' './train_images'
 ```
 
 ##### <u>注意点</u>
@@ -90,22 +90,21 @@ python generate_scratch_images.py './temp_images' './train_images'
 ---
 
 ### 学習モデルの作成
-**`create_model.py <input-train-dir> <input-test-dir> <output-filename>`**
+**`create_model.py [-ir <input-train-dir>] [-it <input-test-dir>] [options...] <output-file>`**
 
 ##### <u>概要</u>
 入力された学習データとテストデータを基に、学習モデルを作成する。
 
-##### <u>引数リスト</u>
+##### <u>引数リスト（必須）</u>
 |引数|説明|型|
 |---|---|:-:|
-|`input-train-dir`|学習用ディレクトリ|str|
-|`input-test-dir`|テスト用ディレクトリ|str|
-|`output-filename`|出力ファイル名|str|
+|`-ir`, `--input-train-dir`|学習用ディレクトリ|str|
+|`-it`, `--input-test-dir`|テスト用ディレクトリ|str|
+|`output-file`|出力ファイル名|str|
 
 ##### <u>オプション引数</u>
 |引数|説明|型|デフォルト|必須|
 |---|---|:-:|:-:|:-:|
-|`-n`, `--num-classes`|クラス数|int|-|True|
 |`-e`, `--epochs`|エポック数|int|20||
 |`-s`, `--batch-size`|バッチサイズ|int|32||
 
